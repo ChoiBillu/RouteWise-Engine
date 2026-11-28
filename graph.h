@@ -35,6 +35,7 @@ public:
     int getRoadWeight(int source, int destination) const;
     void displayLocations() const;
     void display() const;
+    void displayVisual() const;
     void bfs(int source, int destination) const;
     void dfs(int source, int destination) const;
     bool shortestPath(int source, int destination, bool show = true) const;

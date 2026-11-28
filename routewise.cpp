@@ -448,9 +448,10 @@ void RouteWise::networkMenu() {
         cout << "1.\tAdd Location" << endl;
         cout << "2.\tAdd or Update Road" << endl;
         cout << "3.\tDisplay Network" << endl;
-        cout << "4.\tReturn to Main Menu" << endl;
-        int choice = readInt("Choice: ", 1, 4);
-        if (!running || choice == 4) {
+        cout << "4.\tDisplay Visual Network" << endl;
+        cout << "5.\tReturn to Main Menu" << endl;
+        int choice = readInt("Choice: ", 1, 5);
+        if (!running || choice == 5) {
             return;
         }
         if (choice == 1) {
@@ -485,8 +486,11 @@ void RouteWise::networkMenu() {
                 saveData();
             }
         }
-        else {
+        else if (choice == 3) {
             graph.display();
+        }
+        else if (choice == 4) {
+            graph.displayVisual();
         }
     }
 }
@@ -575,24 +579,24 @@ void RouteWise::run() {
         }
         cout << endl;
         switch (choice) {
-            case 1: registerCustomer(); break;
-            case 2: registerParcel(); break;
-            case 3: searchParcel(); break;
-            case 4: addRequest(false); break;
-            case 5: addRequest(true); break;
-            case 6: processNext(); break;
-            case 7: markDelivered(); break;
-            case 8: undo(); break;
-            case 9: displayPending(); break;
-            case 10: displayRecords(); break;
-            case 11: networkMenu(); break;
-            case 12: traverseNetwork(true); break;
-            case 13: traverseNetwork(false); break;
-            case 14: findRoute(); break;
-            case 15: graph.minimumNetwork(); break;
-            case 16: compareTrees(); break;
-            case 17: displayStatistics(); break;
-            case 18: running = false; break;
+        case 1: registerCustomer(); break;
+        case 2: registerParcel(); break;
+        case 3: searchParcel(); break;
+        case 4: addRequest(false); break;
+        case 5: addRequest(true); break;
+        case 6: processNext(); break;
+        case 7: markDelivered(); break;
+        case 8: undo(); break;
+        case 9: displayPending(); break;
+        case 10: displayRecords(); break;
+        case 11: networkMenu(); break;
+        case 12: traverseNetwork(true); break;
+        case 13: traverseNetwork(false); break;
+        case 14: findRoute(); break;
+        case 15: graph.minimumNetwork(); break;
+        case 16: compareTrees(); break;
+        case 17: displayStatistics(); break;
+        case 18: running = false; break;
         }
     }
     if (dirty) {
