@@ -1,0 +1,11 @@
+.vs/
+routewise-data.txt
+routewise
+routewise.exe
+*.o
+*.obj
+*.pdb
+[Dd]ebug/
+[Rr]elease/
+x64/
+demo-run/

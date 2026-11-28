@@ -1,0 +1,588 @@
+New system initialized with the default city network.
+
+RouteWise Delivery System
+
+1.	Register Customer
+2.	Register Parcel
+3.	Search Parcel
+4.	Add Normal Delivery Request
+5.	Add Urgent Delivery Request
+6.	Process Next Delivery
+7.	Mark Parcel as Delivered
+8.	Undo Last Operation
+9.	Display Pending Deliveries
+10.	Display Parcel Records
+11.	Display City Network
+12.	BFS Network Traversal
+13.	DFS Network Traversal
+14.	Find Shortest Delivery Route
+15.	Generate Minimum Delivery Network
+16.	Compare BST and AVL Performance
+17.	Display System Statistics
+18.	Exit
+
+Enter choice: 
+Customer ID: Customer name: Phone number: Address: Customer registered successfully.
+
+RouteWise Delivery System
+
+1.	Register Customer
+2.	Register Parcel
+3.	Search Parcel
+4.	Add Normal Delivery Request
+5.	Add Urgent Delivery Request
+6.	Process Next Delivery
+7.	Mark Parcel as Delivered
+8.	Undo Last Operation
+9.	Display Pending Deliveries
+10.	Display Parcel Records
+11.	Display City Network
+12.	BFS Network Traversal
+13.	DFS Network Traversal
+14.	Find Shortest Delivery Route
+15.	Generate Minimum Delivery Network
+16.	Compare BST and AVL Performance
+17.	Display System Statistics
+18.	Exit
+
+Enter choice: 
+Tracking ID: Customer ID: ID	Location
+1	Warehouse
+2	City Center
+3	University
+4	Hospital
+5	Airport
+6	Railway Station
+7	Industrial Area
+8	Residential Area
+Source location ID: Destination location ID: Weight (kg): Priority (1-5): Parcel registered successfully. Add a delivery request to schedule it.
+
+RouteWise Delivery System
+
+1.	Register Customer
+2.	Register Parcel
+3.	Search Parcel
+4.	Add Normal Delivery Request
+5.	Add Urgent Delivery Request
+6.	Process Next Delivery
+7.	Mark Parcel as Delivered
+8.	Undo Last Operation
+9.	Display Pending Deliveries
+10.	Display Parcel Records
+11.	Display City Network
+12.	BFS Network Traversal
+13.	DFS Network Traversal
+14.	Find Shortest Delivery Route
+15.	Generate Minimum Delivery Network
+16.	Compare BST and AVL Performance
+17.	Display System Statistics
+18.	Exit
+
+Enter choice: 
+Tracking ID: Customer ID: ID	Location
+1	Warehouse
+2	City Center
+3	University
+4	Hospital
+5	Airport
+6	Railway Station
+7	Industrial Area
+8	Residential Area
+Source location ID: Destination location ID: Weight (kg): Priority (1-5): Parcel registered successfully. Add a delivery request to schedule it.
+
+RouteWise Delivery System
+
+1.	Register Customer
+2.	Register Parcel
+3.	Search Parcel
+4.	Add Normal Delivery Request
+5.	Add Urgent Delivery Request
+6.	Process Next Delivery
+7.	Mark Parcel as Delivered
+8.	Undo Last Operation
+9.	Display Pending Deliveries
+10.	Display Parcel Records
+11.	Display City Network
+12.	BFS Network Traversal
+13.	DFS Network Traversal
+14.	Find Shortest Delivery Route
+15.	Generate Minimum Delivery Network
+16.	Compare BST and AVL Performance
+17.	Display System Statistics
+18.	Exit
+
+Enter choice: 
+Tracking ID: Customer ID: ID	Location
+1	Warehouse
+2	City Center
+3	University
+4	Hospital
+5	Airport
+6	Railway Station
+7	Industrial Area
+8	Residential Area
+Source location ID: Destination location ID: Weight (kg): Priority (1-5): Parcel registered successfully. Add a delivery request to schedule it.
+
+RouteWise Delivery System
+
+1.	Register Customer
+2.	Register Parcel
+3.	Search Parcel
+4.	Add Normal Delivery Request
+5.	Add Urgent Delivery Request
+6.	Process Next Delivery
+7.	Mark Parcel as Delivered
+8.	Undo Last Operation
+9.	Display Pending Deliveries
+10.	Display Parcel Records
+11.	Display City Network
+12.	BFS Network Traversal
+13.	DFS Network Traversal
+14.	Find Shortest Delivery Route
+15.	Generate Minimum Delivery Network
+16.	Compare BST and AVL Performance
+17.	Display System Statistics
+18.	Exit
+
+Enter choice: 
+Tracking ID: Customer ID: ID	Location
+1	Warehouse
+2	City Center
+3	University
+4	Hospital
+5	Airport
+6	Railway Station
+7	Industrial Area
+8	Residential Area
+Source location ID: Destination location ID: Weight (kg): Priority (1-5): Parcel registered successfully. Add a delivery request to schedule it.
+
+RouteWise Delivery System
+
+1.	Register Customer
+2.	Register Parcel
+3.	Search Parcel
+4.	Add Normal Delivery Request
+5.	Add Urgent Delivery Request
+6.	Process Next Delivery
+7.	Mark Parcel as Delivered
+8.	Undo Last Operation
+9.	Display Pending Deliveries
+10.	Display Parcel Records
+11.	Display City Network
+12.	BFS Network Traversal
+13.	DFS Network Traversal
+14.	Find Shortest Delivery Route
+15.	Generate Minimum Delivery Network
+16.	Compare BST and AVL Performance
+17.	Display System Statistics
+18.	Exit
+
+Enter choice: 
+Tracking ID: Customer ID: ID	Location
+1	Warehouse
+2	City Center
+3	University
+4	Hospital
+5	Airport
+6	Railway Station
+7	Industrial Area
+8	Residential Area
+Source location ID: Destination location ID: Weight (kg): Priority (1-5): Parcel registered successfully. Add a delivery request to schedule it.
+
+RouteWise Delivery System
+
+1.	Register Customer
+2.	Register Parcel
+3.	Search Parcel
+4.	Add Normal Delivery Request
+5.	Add Urgent Delivery Request
+6.	Process Next Delivery
+7.	Mark Parcel as Delivered
+8.	Undo Last Operation
+9.	Display Pending Deliveries
+10.	Display Parcel Records
+11.	Display City Network
+12.	BFS Network Traversal
+13.	DFS Network Traversal
+14.	Find Shortest Delivery Route
+15.	Generate Minimum Delivery Network
+16.	Compare BST and AVL Performance
+17.	Display System Statistics
+18.	Exit
+
+Enter choice: 
+Tracking ID: Customer ID: ID	Location
+1	Warehouse
+2	City Center
+3	University
+4	Hospital
+5	Airport
+6	Railway Station
+7	Industrial Area
+8	Residential Area
+Source location ID: Destination location ID: Weight (kg): Priority (1-5): Parcel registered successfully. Add a delivery request to schedule it.
+
+RouteWise Delivery System
+
+1.	Register Customer
+2.	Register Parcel
+3.	Search Parcel
+4.	Add Normal Delivery Request
+5.	Add Urgent Delivery Request
+6.	Process Next Delivery
+7.	Mark Parcel as Delivered
+8.	Undo Last Operation
+9.	Display Pending Deliveries
+10.	Display Parcel Records
+11.	Display City Network
+12.	BFS Network Traversal
+13.	DFS Network Traversal
+14.	Find Shortest Delivery Route
+15.	Generate Minimum Delivery Network
+16.	Compare BST and AVL Performance
+17.	Display System Statistics
+18.	Exit
+
+Enter choice: 
+Tracking ID: Customer ID: ID	Location
+1	Warehouse
+2	City Center
+3	University
+4	Hospital
+5	Airport
+6	Railway Station
+7	Industrial Area
+8	Residential Area
+Source location ID: Destination location ID: Weight (kg): Priority (1-5): Parcel registered successfully. Add a delivery request to schedule it.
+
+RouteWise Delivery System
+
+1.	Register Customer
+2.	Register Parcel
+3.	Search Parcel
+4.	Add Normal Delivery Request
+5.	Add Urgent Delivery Request
+6.	Process Next Delivery
+7.	Mark Parcel as Delivered
+8.	Undo Last Operation
+9.	Display Pending Deliveries
+10.	Display Parcel Records
+11.	Display City Network
+12.	BFS Network Traversal
+13.	DFS Network Traversal
+14.	Find Shortest Delivery Route
+15.	Generate Minimum Delivery Network
+16.	Compare BST and AVL Performance
+17.	Display System Statistics
+18.	Exit
+
+Enter choice: 
+Tracking ID: Customer ID: ID	Location
+1	Warehouse
+2	City Center
+3	University
+4	Hospital
+5	Airport
+6	Railway Station
+7	Industrial Area
+8	Residential Area
+Source location ID: Destination location ID: Weight (kg): Priority (1-5): Parcel registered successfully. Add a delivery request to schedule it.
+
+RouteWise Delivery System
+
+1.	Register Customer
+2.	Register Parcel
+3.	Search Parcel
+4.	Add Normal Delivery Request
+5.	Add Urgent Delivery Request
+6.	Process Next Delivery
+7.	Mark Parcel as Delivered
+8.	Undo Last Operation
+9.	Display Pending Deliveries
+10.	Display Parcel Records
+11.	Display City Network
+12.	BFS Network Traversal
+13.	DFS Network Traversal
+14.	Find Shortest Delivery Route
+15.	Generate Minimum Delivery Network
+16.	Compare BST and AVL Performance
+17.	Display System Statistics
+18.	Exit
+
+Enter choice: 
+Tracking ID: Delivery request added.
+
+RouteWise Delivery System
+
+1.	Register Customer
+2.	Register Parcel
+3.	Search Parcel
+4.	Add Normal Delivery Request
+5.	Add Urgent Delivery Request
+6.	Process Next Delivery
+7.	Mark Parcel as Delivered
+8.	Undo Last Operation
+9.	Display Pending Deliveries
+10.	Display Parcel Records
+11.	Display City Network
+12.	BFS Network Traversal
+13.	DFS Network Traversal
+14.	Find Shortest Delivery Route
+15.	Generate Minimum Delivery Network
+16.	Compare BST and AVL Performance
+17.	Display System Statistics
+18.	Exit
+
+Enter choice: 
+Tracking ID: Delivery request added.
+
+RouteWise Delivery System
+
+1.	Register Customer
+2.	Register Parcel
+3.	Search Parcel
+4.	Add Normal Delivery Request
+5.	Add Urgent Delivery Request
+6.	Process Next Delivery
+7.	Mark Parcel as Delivered
+8.	Undo Last Operation
+9.	Display Pending Deliveries
+10.	Display Parcel Records
+11.	Display City Network
+12.	BFS Network Traversal
+13.	DFS Network Traversal
+14.	Find Shortest Delivery Route
+15.	Generate Minimum Delivery Network
+16.	Compare BST and AVL Performance
+17.	Display System Statistics
+18.	Exit
+
+Enter choice: 
+Tracking ID: Registered priority: 3
+Urgent priority (1-5): Delivery request added.
+
+RouteWise Delivery System
+
+1.	Register Customer
+2.	Register Parcel
+3.	Search Parcel
+4.	Add Normal Delivery Request
+5.	Add Urgent Delivery Request
+6.	Process Next Delivery
+7.	Mark Parcel as Delivered
+8.	Undo Last Operation
+9.	Display Pending Deliveries
+10.	Display Parcel Records
+11.	Display City Network
+12.	BFS Network Traversal
+13.	DFS Network Traversal
+14.	Find Shortest Delivery Route
+15.	Generate Minimum Delivery Network
+16.	Compare BST and AVL Performance
+17.	Display System Statistics
+18.	Exit
+
+Enter choice: 
+Tracking ID: Registered priority: 3
+Urgent priority (1-5): Delivery request added.
+
+RouteWise Delivery System
+
+1.	Register Customer
+2.	Register Parcel
+3.	Search Parcel
+4.	Add Normal Delivery Request
+5.	Add Urgent Delivery Request
+6.	Process Next Delivery
+7.	Mark Parcel as Delivered
+8.	Undo Last Operation
+9.	Display Pending Deliveries
+10.	Display Parcel Records
+11.	Display City Network
+12.	BFS Network Traversal
+13.	DFS Network Traversal
+14.	Find Shortest Delivery Route
+15.	Generate Minimum Delivery Network
+16.	Compare BST and AVL Performance
+17.	Display System Statistics
+18.	Exit
+
+Enter choice: 
+Tracking ID: Registered priority: 3
+Urgent priority (1-5): Delivery request added.
+
+RouteWise Delivery System
+
+1.	Register Customer
+2.	Register Parcel
+3.	Search Parcel
+4.	Add Normal Delivery Request
+5.	Add Urgent Delivery Request
+6.	Process Next Delivery
+7.	Mark Parcel as Delivered
+8.	Undo Last Operation
+9.	Display Pending Deliveries
+10.	Display Parcel Records
+11.	Display City Network
+12.	BFS Network Traversal
+13.	DFS Network Traversal
+14.	Find Shortest Delivery Route
+15.	Generate Minimum Delivery Network
+16.	Compare BST and AVL Performance
+17.	Display System Statistics
+18.	Exit
+
+Enter choice: 
+Tracking ID: Delivery request added.
+
+RouteWise Delivery System
+
+1.	Register Customer
+2.	Register Parcel
+3.	Search Parcel
+4.	Add Normal Delivery Request
+5.	Add Urgent Delivery Request
+6.	Process Next Delivery
+7.	Mark Parcel as Delivered
+8.	Undo Last Operation
+9.	Display Pending Deliveries
+10.	Display Parcel Records
+11.	Display City Network
+12.	BFS Network Traversal
+13.	DFS Network Traversal
+14.	Find Shortest Delivery Route
+15.	Generate Minimum Delivery Network
+16.	Compare BST and AVL Performance
+17.	Display System Statistics
+18.	Exit
+
+Enter choice: 
+Urgent Deliveries (dispatch order)
+Tracking ID	Priority	Arrival
+1004		5		4
+1005		5		5
+1003		3		3
+
+Normal Deliveries (FIFO order)
+Tracking ID	Priority	Arrival
+1001		1		1
+1002		1		2
+1006		1		6
+
+RouteWise Delivery System
+
+1.	Register Customer
+2.	Register Parcel
+3.	Search Parcel
+4.	Add Normal Delivery Request
+5.	Add Urgent Delivery Request
+6.	Process Next Delivery
+7.	Mark Parcel as Delivered
+8.	Undo Last Operation
+9.	Display Pending Deliveries
+10.	Display Parcel Records
+11.	Display City Network
+12.	BFS Network Traversal
+13.	DFS Network Traversal
+14.	Find Shortest Delivery Route
+15.	Generate Minimum Delivery Network
+16.	Compare BST and AVL Performance
+17.	Display System Statistics
+18.	Exit
+
+Enter choice: 
+Next parcel: 1004
+Recommended Route:
+Warehouse -> City Center -> University -> Airport
+Total Distance: 18 km
+Parcel 1004 dispatched successfully.
+
+RouteWise Delivery System
+
+1.	Register Customer
+2.	Register Parcel
+3.	Search Parcel
+4.	Add Normal Delivery Request
+5.	Add Urgent Delivery Request
+6.	Process Next Delivery
+7.	Mark Parcel as Delivered
+8.	Undo Last Operation
+9.	Display Pending Deliveries
+10.	Display Parcel Records
+11.	Display City Network
+12.	BFS Network Traversal
+13.	DFS Network Traversal
+14.	Find Shortest Delivery Route
+15.	Generate Minimum Delivery Network
+16.	Compare BST and AVL Performance
+17.	Display System Statistics
+18.	Exit
+
+Enter choice: 
+Tracking ID: Parcel 1004 marked as delivered.
+
+RouteWise Delivery System
+
+1.	Register Customer
+2.	Register Parcel
+3.	Search Parcel
+4.	Add Normal Delivery Request
+5.	Add Urgent Delivery Request
+6.	Process Next Delivery
+7.	Mark Parcel as Delivered
+8.	Undo Last Operation
+9.	Display Pending Deliveries
+10.	Display Parcel Records
+11.	Display City Network
+12.	BFS Network Traversal
+13.	DFS Network Traversal
+14.	Find Shortest Delivery Route
+15.	Generate Minimum Delivery Network
+16.	Compare BST and AVL Performance
+17.	Display System Statistics
+18.	Exit
+
+Enter choice: 
+System Statistics
+Customers:		1
+Total parcels:		8
+Registered:		2
+Pending normal:		3
+Pending urgent:		2
+Dispatched:		0
+Delivered:		1
+History entries:	2
+Undo operations:	8
+Locations:		8
+Roads:			13
+Hash table entries:	8
+Hash table capacity:	16
+
+Delivery History
+Tracking ID	Status
+1004		Dispatched
+1004		Delivered
+
+RouteWise Delivery System
+
+1.	Register Customer
+2.	Register Parcel
+3.	Search Parcel
+4.	Add Normal Delivery Request
+5.	Add Urgent Delivery Request
+6.	Process Next Delivery
+7.	Mark Parcel as Delivered
+8.	Undo Last Operation
+9.	Display Pending Deliveries
+10.	Display Parcel Records
+11.	Display City Network
+12.	BFS Network Traversal
+13.	DFS Network Traversal
+14.	Find Shortest Delivery Route
+15.	Generate Minimum Delivery Network
+16.	Compare BST and AVL Performance
+17.	Display System Statistics
+18.	Exit
+
+Enter choice: 
+RouteWise closed.

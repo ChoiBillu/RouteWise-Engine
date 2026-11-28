@@ -1,0 +1,24 @@
+RouteWise persistent storage verification
+
+Build: g++ -std=c++11 -Wall -Wextra -Wpedantic -Werror *.cpp -o routewise
+Result: PASS (no compiler diagnostics)
+
+Integration checks executed in isolated temporary working directories:
+PASS: Fresh startup creates the TXT file and starts with zero customers and parcels, eight locations and thirteen roads.
+PASS: Manual customer/parcel registration persists across program restarts, including spaces in names/addresses and phone leading zeros.
+PASS: Graph location addition, road addition and existing road updates survive a restart; shortest path reflects the updated weight.
+PASS: Read-only restart does not change the saved bytes.
+PASS: Hash, BST and AVL indexes are reconstructed, allowing parcel search and tree comparison.
+PASS: Normal FIFO and urgent priority with arrival-order tie-breaking survive a restart.
+PASS: Delivered status and chronological history survive a restart.
+PASS: Undo restores a dispatched/delivered parcel and exact pending order after a restart.
+PASS: Repeated undo across multiple sessions restores all parcels to Registered, clears history and preserves registration.
+PASS: Next arrival sequence is preserved after restart and restored on undo.
+PASS: Truncated save file is rejected without overwriting its contents.
+PASS: Data is retained when input ends without selecting Exit.
+PASS: Two-run demo gives original shortest route (18 km), minimum network (34 km) and BST/AVL heights (8/4).
+
+Sanitizer build: g++ -std=c++11 -Wall -Wextra -Wpedantic -Werror -g -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie *.cpp -o routewise
+All the same integration checks passed with ASAN_OPTIONS=detect_leaks=1; no sanitizer diagnostics were reported.
+
+Limitations: tested on Linux with g++; Visual Studio execution was not independently tested. Save uses direct file replacement by truncation and rewrite, not crash-safe atomic replacement. Tests do not prove correctness for arbitrary malformed files or all possible workloads.

@@ -1,0 +1,173 @@
+#include "records.h"
+using namespace std;
+
+Records::Records() {
+    customerCapacity = 4;
+    parcelCapacity = 4;
+    customerCount = 0;
+    parcelCount = 0;
+    customers = new Customer*[customerCapacity];
+    parcels = new Parcel*[parcelCapacity];
+}
+
+Records::~Records() {
+    for (int i = 0; i < customerCount; i++) {
+        delete customers[i];
+    }
+    for (int i = 0; i < parcelCount; i++) {
+        delete parcels[i];
+    }
+    delete[] customers;
+    delete[] parcels;
+}
+
+void Records::growCustomers() {
+    customerCapacity *= 2;
+    Customer** next = new Customer*[customerCapacity];
+    for (int i = 0; i < customerCount; i++) {
+        next[i] = customers[i];
+    }
+    delete[] customers;
+    customers = next;
+}
+
+void Records::growParcels() {
+    parcelCapacity *= 2;
+    Parcel** next = new Parcel*[parcelCapacity];
+    for (int i = 0; i < parcelCount; i++) {
+        next[i] = parcels[i];
+    }
+    delete[] parcels;
+    parcels = next;
+}
+
+Customer* Records::findCustomer(int customerId) const {
+    for (int i = 0; i < customerCount; i++) {
+        if (customers[i]->customerId == customerId) {
+            return customers[i];
+        }
+    }
+    return nullptr;
+}
+
+Customer* Records::addCustomer(int customerId, const string& name, const string& phoneNumber, const string& address) {
+    if (findCustomer(customerId) != nullptr) {
+        return nullptr;
+    }
+    if (customerCount == customerCapacity) {
+        growCustomers();
+    }
+    Customer* customer = new Customer;
+    customer->customerId = customerId;
+    customer->name = name;
+    customer->phoneNumber = phoneNumber;
+    customer->address = address;
+    customers[customerCount++] = customer;
+    return customer;
+}
+
+Parcel* Records::addParcel(int trackingId, int customerId, const string& source, const string& destination, double weight, int priority) {
+    if (parcelCount == parcelCapacity) {
+        growParcels();
+    }
+    Parcel* parcel = new Parcel;
+    parcel->trackingId = trackingId;
+    parcel->customerId = customerId;
+    parcel->source = source;
+    parcel->destination = destination;
+    parcel->weight = weight;
+    parcel->priority = priority;
+    parcel->status = "Registered";
+    parcels[parcelCount++] = parcel;
+    return parcel;
+}
+
+int Records::getCustomerCount() const {
+    return customerCount;
+}
+
+int Records::getParcelCount() const {
+    return parcelCount;
+}
+
+Customer* Records::getCustomer(int index) const {
+    return customers[index];
+}
+
+Parcel* Records::getParcel(int index) const {
+    return parcels[index];
+}
+
+HashTable::HashTable() {
+    capacity = 16;
+    count = 0;
+    slots = new Parcel*[capacity]();
+}
+
+HashTable::~HashTable() {
+    delete[] slots;
+}
+
+int HashTable::findSlot(int trackingId) const {
+    int index = trackingId % capacity;
+    for (int i = 0; i < capacity; i++) {
+        if (slots[index] == nullptr || slots[index]->trackingId == trackingId) {
+            return index;
+        }
+        index = (index + 1) % capacity;
+    }
+    return -1;
+}
+
+void HashTable::grow() {
+    int oldCapacity = capacity;
+    Parcel** oldSlots = slots;
+    capacity *= 2;
+    slots = new Parcel*[capacity]();
+    for (int i = 0; i < oldCapacity; i++) {
+        if (oldSlots[i] != nullptr) {
+            slots[findSlot(oldSlots[i]->trackingId)] = oldSlots[i];
+        }
+    }
+    delete[] oldSlots;
+}
+
+bool HashTable::insert(Parcel* parcel) {
+    if (parcel == nullptr || parcel->trackingId <= 0 || search(parcel->trackingId) != nullptr) {
+        return false;
+    }
+    if (count + 1 > capacity / 2) {
+        grow();
+    }
+    slots[findSlot(parcel->trackingId)] = parcel;
+    count++;
+    return true;
+}
+
+Parcel* HashTable::search(int trackingId) const {
+    if (trackingId <= 0) {
+        return nullptr;
+    }
+    int index = findSlot(trackingId);
+    if (index == -1) {
+        return nullptr;
+    }
+    return slots[index];
+}
+
+int HashTable::getCapacity() const {
+    return capacity;
+}
+
+int HashTable::getCount() const {
+    return count;
+}
+
+void displayParcelHeader() {
+    cout << "Tracking ID\tCustomer ID\tWeight (kg)\tPriority\tStatus" << endl;
+}
+
+void displayParcel(const Parcel* parcel) {
+    cout << parcel->trackingId << "\t\t" << parcel->customerId << "\t\t" << parcel->weight << "\t\t" << parcel->priority << "\t\t" << parcel->status << endl;
+    cout << "\tRoute: " << parcel->source << " -> " << parcel->destination << endl;
+}
