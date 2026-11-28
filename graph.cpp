@@ -1,22 +1,28 @@
 #include "graph.h"
 using namespace std;
 
-Graph::Graph() {
+Graph::Graph() 
+{
     capacity = 4;
     count = 0;
     roadCount = 0;
     names = new string[capacity];
     adjacencyList = new Edge * [capacity]();
     matrix = new int* [capacity];
-    for (int i = 0; i < capacity; i++) {
+    for (int i = 0; i < capacity; i++)
+    {
         matrix[i] = new int[capacity]();
     }
 }
 
-Graph::~Graph() {
-    for (int i = 0; i < capacity; i++) {
+Graph::~Graph()
+{
+    for (int i = 0; i < capacity; i++)
+    {
         Edge* edge = adjacencyList[i];
-        while (edge != nullptr) {
+        //delete the edges of each location
+        while (edge != nullptr)
+        {
             Edge* next = edge->next;
             delete edge;
             edge = next;
@@ -28,23 +34,30 @@ Graph::~Graph() {
     delete[] names;
 }
 
-void Graph::grow() {
+//increase the capacity of graph when it becomes full
+void Graph::grow()
+{
     int oldCapacity = capacity;
     capacity *= 2;
     string* nextNames = new string[capacity];
     Edge** nextList = new Edge * [capacity]();
     int** nextMatrix = new int* [capacity];
-    for (int i = 0; i < capacity; i++) {
+    for (int i = 0; i < capacity; i++) 
+    {
         nextMatrix[i] = new int[capacity]();
     }
-    for (int i = 0; i < count; i++) {
+    for (int i = 0; i < count; i++) 
+    {
         nextNames[i] = names[i];
         nextList[i] = adjacencyList[i];
-        for (int j = 0; j < count; j++) {
+        for (int j = 0; j < count; j++) 
+        {
             nextMatrix[i][j] = matrix[i][j];
         }
     }
-    for (int i = 0; i < oldCapacity; i++) {
+
+    for (int i = 0; i < oldCapacity; i++)
+    {
         delete[] matrix[i];
     }
     delete[] matrix;
@@ -55,20 +68,29 @@ void Graph::grow() {
     matrix = nextMatrix;
 }
 
-bool Graph::valid(int index) const {
+// check the whether the index given is valid
+bool Graph::valid(int index) const
+{
     return index >= 0 && index < count;
 }
 
-int Graph::findLocation(const string& name) const {
-    for (int i = 0; i < count; i++) {
-        if (names[i] == name) {
+int Graph::findLocation(const string& name) const
+{
+    int i = 0;
+    while (i < count)
+    {
+        if (names[i] == name)
+        {
             return i;
         }
+        i++;
     }
     return -1;
 }
 
-int Graph::addLocation(const string& name) {
+// add a new location 
+int Graph::addLocation(const string& name)
+{
     if (name.empty() || findLocation(name) != -1) {
         return -1;
     }
@@ -79,14 +101,18 @@ int Graph::addLocation(const string& name) {
     return count++;
 }
 
-void Graph::setEdge(int source, int destination, int weight) {
+// insert an edge in list in sorted order
+void Graph::setEdge(int source, int destination, int weight)
+{
     Edge* edge = adjacencyList[source];
     Edge* previous = nullptr;
-    while (edge != nullptr && edge->destination < destination) {
+    while (edge != nullptr && edge->destination < destination) 
+    {
         previous = edge;
         edge = edge->next;
     }
-    if (edge != nullptr && edge->destination == destination) {
+    if (edge != nullptr && edge->destination == destination)
+    {
         edge->weight = weight;
         return;
     }
@@ -94,19 +120,25 @@ void Graph::setEdge(int source, int destination, int weight) {
     next->destination = destination;
     next->weight = weight;
     next->next = edge;
-    if (previous == nullptr) {
+    if (previous == nullptr)
+    {
         adjacencyList[source] = next;
     }
-    else {
+    else
+    {
         previous->next = next;
     }
 }
 
-bool Graph::addRoad(int source, int destination, int weight) {
-    if (!valid(source) || !valid(destination) || source == destination || weight <= 0) {
+// add a new road between 2 locations in both directions
+bool Graph::addRoad(int source, int destination, int weight) 
+{
+    if (!valid(source) || !valid(destination) || source == destination || weight <= 0)
+    {
         return false;
     }
-    if (matrix[source][destination] == 0) {
+    if (matrix[source][destination] == 0) 
+    {
         roadCount++;
     }
     setEdge(source, destination, weight);
@@ -135,17 +167,21 @@ int Graph::getRoadWeight(int source, int destination) const {
     return matrix[source][destination];
 }
 
-void Graph::displayLocations() const {
+void Graph::displayLocations() const 
+{
     cout << "ID\tLocation" << endl;
-    for (int i = 0; i < count; i++) {
+    for (int i = 0; i < count; i++)
+    {
         cout << i + 1 << "\t" << names[i] << endl;
     }
 }
 
-void Graph::display() const {
+void Graph::display() const
+{
     displayLocations();
     cout << endl << "Adjacency List (km)" << endl;
-    for (int i = 0; i < count; i++) {
+    for (int i = 0; i < count; i++)
+    {
         cout << names[i] << ":";
         Edge* edge = adjacencyList[i];
         if (edge == nullptr) {
@@ -172,8 +208,11 @@ void Graph::display() const {
     }
 }
 
-void Graph::displayVisual() const {
-    if (count == 0) {
+// display the road network in visual fromat
+void Graph::displayVisual() const
+{
+    if (count == 0) 
+    {
         cout << "No locations available." << endl;
         return;
     }
@@ -570,37 +609,54 @@ void Graph::displayVisual() const {
     delete[] destinations;
 }
 
-void Graph::bfs(int source, int destination) const {
-    if (!valid(source) || !valid(destination)) {
+// to visit locations level by level
+void Graph::bfs(int source, int destination) const
+{
+    if (!valid(source) || !valid(destination))
+    {
         return;
     }
+
     bool* visited = new bool[count]();
     Queue<int> queue;
-    queue.enqueue(source);
+
     visited[source] = true;
-    int current = 0;
+    queue.enqueue(source);
+
+    int current;
     bool first = true;
+
     cout << "BFS: ";
-    while (queue.dequeue(current)) {
-        if (!first) {
+    while (queue.dequeue(current))
+    {
+        if (first)
+        {
+            first = false;
+        }
+        else
+        {
             cout << " -> ";
         }
         cout << names[current];
-        first = false;
         Edge* edge = adjacencyList[current];
-        while (edge != nullptr) {
+        while (edge != nullptr)
+        {
             int next = edge->destination;
-            if (!visited[next]) {
+            if (visited[next] == false)
+            {
                 visited[next] = true;
                 queue.enqueue(next);
             }
             edge = edge->next;
         }
     }
-    cout << endl << "Target reachable: " << (visited[destination] ? "Yes" : "No") << endl;
+    cout << endl;
+    cout << "Target reachable: " << (visited[destination] ? "Yes" : "No") << endl;
     delete[] visited;
 }
 
+
+// recursive function to visit all connected locations
 void Graph::dfsVisit(int current, bool* visited, bool& first) const {
     visited[current] = true;
     if (!first) {
@@ -617,7 +673,9 @@ void Graph::dfsVisit(int current, bool* visited, bool& first) const {
     }
 }
 
-void Graph::dfs(int source, int destination) const {
+// dfs starting from the selected location
+void Graph::dfs(int source, int destination) const
+{
     if (!valid(source) || !valid(destination)) {
         return;
     }
@@ -629,6 +687,7 @@ void Graph::dfs(int source, int destination) const {
     delete[] visited;
 }
 
+// shortest path using dijkstra
 bool Graph::shortestPath(int source, int destination, bool show) const {
     if (!valid(source) || !valid(destination)) {
         return false;
@@ -695,6 +754,7 @@ bool Graph::shortestPath(int source, int destination, bool show) const {
     return reachable;
 }
 
+// minimum spanning tree using prim's algorithm
 void Graph::minimumNetwork() const {
     if (count == 0) {
         cout << "No locations available." << endl;
