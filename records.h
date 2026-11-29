@@ -32,6 +32,7 @@ private:
     int parcelCapacity;
     void growCustomers();
     void growParcels();
+    bool trackingIdExists(int trackingId) const;
     Records(const Records&) = delete;
     Records& operator=(const Records&) = delete;
 public:

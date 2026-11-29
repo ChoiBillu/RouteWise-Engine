@@ -1,7 +1,8 @@
 #include "records.h"
 using namespace std;
 
-Records::Records() {
+Records::Records() 
+{
     customerCapacity = 4;
     parcelCapacity = 4;
     customerCount = 0;
@@ -10,51 +11,67 @@ Records::Records() {
     parcels = new Parcel*[parcelCapacity];
 }
 
-Records::~Records() {
-    for (int i = 0; i < customerCount; i++) {
+Records::~Records()
+{
+    for (int i = 0; i < customerCount; i++) 
+    {
         delete customers[i];
     }
-    for (int i = 0; i < parcelCount; i++) {
+    for (int i = 0; i < parcelCount; i++)
+    {
         delete parcels[i];
     }
     delete[] customers;
     delete[] parcels;
 }
 
-void Records::growCustomers() {
+// Increase customer array capacity when it becomes full.
+void Records::growCustomers()
+{
     customerCapacity *= 2;
     Customer** next = new Customer*[customerCapacity];
-    for (int i = 0; i < customerCount; i++) {
+    for (int i = 0; i < customerCount; i++) 
+    {
         next[i] = customers[i];
     }
     delete[] customers;
     customers = next;
 }
 
-void Records::growParcels() {
+// Increase parcel array capacity 
+void Records::growParcels()
+{
     parcelCapacity *= 2;
     Parcel** next = new Parcel*[parcelCapacity];
-    for (int i = 0; i < parcelCount; i++) {
+    for (int i = 0; i < parcelCount; i++)
+    {
         next[i] = parcels[i];
     }
     delete[] parcels;
     parcels = next;
 }
 
-Customer* Records::findCustomer(int customerId) const {
-    for (int i = 0; i < customerCount; i++) {
-        if (customers[i]->customerId == customerId) {
+// Find a customer using their customer ID.
+Customer* Records::findCustomer(int customerId) const 
+{
+    for (int i = 0; i < customerCount; i++) 
+    {
+        if (customers[i]->customerId == customerId)
+        {
             return customers[i];
         }
     }
     return nullptr;
 }
 
+// Add a new customer after checking for duplicate IDs
 Customer* Records::addCustomer(int customerId, const string& name, const string& phoneNumber, const string& address) {
-    if (findCustomer(customerId) != nullptr) {
+    if (findCustomer(customerId) != nullptr)
+    {
         return nullptr;
     }
-    if (customerCount == customerCapacity) {
+    if (customerCount == customerCapacity)
+    {
         growCustomers();
     }
     Customer* customer = new Customer;
@@ -62,11 +79,35 @@ Customer* Records::addCustomer(int customerId, const string& name, const string&
     customer->name = name;
     customer->phoneNumber = phoneNumber;
     customer->address = address;
-    customers[customerCount++] = customer;
+    customers[customerCount] = customer;
+    customerCount++;
     return customer;
 }
 
-Parcel* Records::addParcel(int trackingId, int customerId, const string& source, const string& destination, double weight, int priority) {
+
+bool Records::trackingIdExists(int trackingId) const
+{
+    for (int i = 0; i < parcelCount; i++)
+    {
+        if (parcels[i]->trackingId == trackingId)
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+// Add a parcel after validating its customer and tracking ID.
+Parcel* Records::addParcel(int trackingId, int customerId, const string& source, const string& destination, double weight, int priority)
+{
+    if (findCustomer(customerId) == nullptr)
+    {
+        return nullptr;
+    }
+    if (trackingIdExists(trackingId))
+    {
+        return nullptr;
+    }
     if (parcelCount == parcelCapacity) {
         growParcels();
     }
@@ -78,11 +119,13 @@ Parcel* Records::addParcel(int trackingId, int customerId, const string& source,
     parcel->weight = weight;
     parcel->priority = priority;
     parcel->status = "Registered";
-    parcels[parcelCount++] = parcel;
+    parcels[parcelCount] = parcel;
+    parcelCount++;
     return parcel;
 }
 
-int Records::getCustomerCount() const {
+int Records::getCustomerCount() const
+{
     return customerCount;
 }
 
@@ -90,28 +133,44 @@ int Records::getParcelCount() const {
     return parcelCount;
 }
 
-Customer* Records::getCustomer(int index) const {
+Customer* Records::getCustomer(int index) const 
+{
+    if (index < 0 || index >= customerCount)
+    {
+        return nullptr;
+    }
     return customers[index];
 }
 
-Parcel* Records::getParcel(int index) const {
+Parcel* Records::getParcel(int index) const 
+{
+    if (index < 0 || index >= parcelCount)
+    {
+        return nullptr;
+    }
     return parcels[index];
 }
 
-HashTable::HashTable() {
+HashTable::HashTable()
+{
     capacity = 16;
     count = 0;
     slots = new Parcel*[capacity]();
 }
 
-HashTable::~HashTable() {
+HashTable::~HashTable()
+{
     delete[] slots;
 }
 
-int HashTable::findSlot(int trackingId) const {
+// Find an empty slot or an existing tracking ID using linear probing
+int HashTable::findSlot(int trackingId) const
+{
     int index = trackingId % capacity;
-    for (int i = 0; i < capacity; i++) {
-        if (slots[index] == nullptr || slots[index]->trackingId == trackingId) {
+    for (int i = 0; i < capacity; i++) 
+    {
+        if (slots[index] == nullptr || slots[index]->trackingId == trackingId) 
+        {
             return index;
         }
         index = (index + 1) % capacity;
@@ -119,24 +178,32 @@ int HashTable::findSlot(int trackingId) const {
     return -1;
 }
 
-void HashTable::grow() {
+// Double the hash table capacity and reinsert existing parcels.
+void HashTable::grow()
+{
     int oldCapacity = capacity;
     Parcel** oldSlots = slots;
     capacity *= 2;
     slots = new Parcel*[capacity]();
-    for (int i = 0; i < oldCapacity; i++) {
-        if (oldSlots[i] != nullptr) {
+    for (int i = 0; i < oldCapacity; i++)
+    {
+        if (oldSlots[i] != nullptr) 
+        {
             slots[findSlot(oldSlots[i]->trackingId)] = oldSlots[i];
         }
     }
     delete[] oldSlots;
 }
 
-bool HashTable::insert(Parcel* parcel) {
-    if (parcel == nullptr || parcel->trackingId <= 0 || search(parcel->trackingId) != nullptr) {
+// Insert a parcel into the hash table if its tracking ID is valid and unique.
+bool HashTable::insert(Parcel* parcel)
+{
+    if (parcel == nullptr || parcel->trackingId <= 0 || search(parcel->trackingId) != nullptr) 
+    {
         return false;
     }
-    if (count + 1 > capacity / 2) {
+    if (count + 1 > capacity / 2)
+    {
         grow();
     }
     slots[findSlot(parcel->trackingId)] = parcel;
@@ -144,30 +211,37 @@ bool HashTable::insert(Parcel* parcel) {
     return true;
 }
 
-Parcel* HashTable::search(int trackingId) const {
-    if (trackingId <= 0) {
+Parcel* HashTable::search(int trackingId) const 
+{
+    if (trackingId <= 0) 
+    {
         return nullptr;
     }
     int index = findSlot(trackingId);
-    if (index == -1) {
+    if (index == -1)
+    {
         return nullptr;
     }
     return slots[index];
 }
 
-int HashTable::getCapacity() const {
+int HashTable::getCapacity() const
+{
     return capacity;
 }
 
-int HashTable::getCount() const {
+int HashTable::getCount() const 
+{
     return count;
 }
 
-void displayParcelHeader() {
+void displayParcelHeader() 
+{
     cout << "Tracking ID\tCustomer ID\tWeight (kg)\tPriority\tStatus" << endl;
 }
 
-void displayParcel(const Parcel* parcel) {
+void displayParcel(const Parcel* parcel) 
+{
     cout << parcel->trackingId << "\t\t" << parcel->customerId << "\t\t" << parcel->weight << "\t\t" << parcel->priority << "\t\t" << parcel->status << endl;
     cout << "\tRoute: " << parcel->source << " -> " << parcel->destination << endl;
 }
