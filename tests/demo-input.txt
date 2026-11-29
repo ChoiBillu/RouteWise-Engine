@@ -3,7 +3,7 @@
 Demo Customer
 03001234567
 City Center
-2
+2                       
 1001
 101
 1
