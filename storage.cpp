@@ -2,10 +2,13 @@
 #include <fstream>
 using namespace std;
 
-void RouteWise::openStorage() {
+void RouteWise::openStorage()
+{
     ifstream input("routewise-data.txt");
-    if (input.is_open()) {
-        if (!loadData(input)) {
+    if (input.is_open()) 
+    {
+        if (!loadData(input))
+        {
             cout << "Unable to load routewise-data.txt. The original file has not been changed." << endl;
             cout << "Restore a valid backup or move the file to start a fresh system." << endl;
             running = false;
@@ -14,7 +17,8 @@ void RouteWise::openStorage() {
         storageReady = true;
         cout << "Saved data loaded successfully." << endl;
     }
-    else {
+    else
+    {
         initialize();
         storageReady = true;
         cout << "New system initialized with the default city network." << endl;
@@ -22,17 +26,21 @@ void RouteWise::openStorage() {
     }
 }
 
-bool RouteWise::readLine(istream& input, string& value) const {
-    if (!getline(input, value)) {
+bool RouteWise::readLine(istream& input, string& value) const
+{
+    if (!getline(input, value))
+    {
         return false;
     }
-    if (!value.empty() && value[value.size() - 1] == '\r') {
+    if (!value.empty() && value[value.size() - 1] == '\r') 
+    {
         value.erase(value.size() - 1);
     }
     return true;
 }
 
-bool RouteWise::readSection(istream& input, const string& expected, int& count) const {
+bool RouteWise::readSection(istream& input, const string& expected, int& count) const 
+{
     string name;
     string rest;
     return (input >> name >> count) && name == expected && count >= 0 && readLine(input, rest) && rest.empty();
@@ -176,7 +184,8 @@ bool RouteWise::loadData(istream& input) {
         int source;
         int destination;
         int weight;
-        if (!(input >> source >> destination >> weight) || !readLine(input, text) || !text.empty() || graph.getRoadWeight(source, destination) != 0 || weight > 1000000 || !graph.addRoad(source, destination, weight)) {
+        if (!(input >> source >> destination >> weight) || !readLine(input, text) || !text.empty() || source < 0 || source >= graph.size() ||destination < 0 || destination >= graph.size() || source == destination || weight <= 0 || weight > 1000000 || graph.getRoadWeight(source, destination) != 0 || !graph.addRoad(source, destination, weight))
+        {
             return false;
         }
     }
@@ -203,7 +212,8 @@ bool RouteWise::loadData(istream& input) {
         double weight;
         int priority;
         string status;
-        if (!(input >> trackingId >> customerId >> source >> destination >> weight >> priority) || trackingId <= 0 || !(weight > 0 && weight <= 1000000) || !readLine(input, text) || !text.empty() || !readLine(input, status) || !validStatus(status)) {
+        if (!(input >> trackingId >> customerId >> source >> destination >> weight >> priority) || trackingId <= 0 || customerId <= 0 || source < 0 || source >= graph.size() || destination < 0 || destination >= graph.size() || source == destination || priority < 1 || priority > 5 || !(weight > 0 && weight <= 1000000) || !readLine(input, text) || !text.empty() || !readLine(input, status) || !validStatus(status))
+        {
             return false;
         }
         Parcel* parcel = createParcel(trackingId, customerId, source, destination, weight, priority);
@@ -240,6 +250,15 @@ bool RouteWise::loadData(istream& input) {
         for (int i = 0; i < urgentCount; i++) {
             if (urgentItems[i].parcel->status != "Pending Urgent" || urgentItems[i].parcel->priority != urgentItems[i].priority) {
                 valid = false;
+            }
+        }
+    }
+    if (valid) {
+        for (int i = 0; i < normalCount; i++) {
+            for (int j = 0; j < urgentCount; j++) {
+                if (normalItems[i].arrivalSequence == urgentItems[j].arrivalSequence || normalItems[i].parcel == urgentItems[j].parcel) {
+                    valid = false;
+                }
             }
         }
     }
