@@ -5,11 +5,11 @@ using namespace std;
 
 template <class Value>
 class Queue  {
-private:
+private:                                  
     struct Node {
         Value value;
         Node* next;
-    };
+    };                                                                                 
     Node* frontNode;
     Node* rearNode;
     int count;
