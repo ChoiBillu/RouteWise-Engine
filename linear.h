@@ -1,11 +1,10 @@
 #ifndef ROUTEWISE_LINEAR_H
 #define ROUTEWISE_LINEAR_H
-
 #include "records.h"
 using namespace std;
 
 template <class Value>
-class Queue {
+class Queue  {
 private:
     struct Node {
         Value value;
@@ -208,5 +207,6 @@ private:
     Snapshot(const Snapshot&) = delete;
     Snapshot& operator=(const Snapshot&) = delete;
 };
+
 
 #endif
