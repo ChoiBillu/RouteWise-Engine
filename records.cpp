@@ -129,7 +129,8 @@ int Records::getCustomerCount() const
     return customerCount;
 }
 
-int Records::getParcelCount() const {
+int Records::getParcelCount() const 
+{
     return parcelCount;
 }
 
@@ -149,6 +150,26 @@ Parcel* Records::getParcel(int index) const
         return nullptr;
     }
     return parcels[index];
+}
+
+bool Records::removeParcel(int trackingId)
+{
+    for (int i = 0; i < parcelCount; i++)
+    {
+        if (parcels[i]->trackingId == trackingId)
+        {
+            delete parcels[i];
+
+            for (int j = i; j < parcelCount - 1; j++)
+            {
+                parcels[j] = parcels[j + 1];
+            }
+
+            parcelCount--;
+            return true;
+        }
+    }
+    return false;
 }
 
 HashTable::HashTable()

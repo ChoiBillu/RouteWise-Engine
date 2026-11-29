@@ -43,6 +43,7 @@ public:
     Parcel* addParcel(int trackingId, int customerId, const string& source, const string& destination, double weight, int priority);
     int getCustomerCount() const;
     int getParcelCount() const;
+    bool removeParcel(int trackingId);
     Customer* getCustomer(int index) const;
     Parcel* getParcel(int index) const;
 };

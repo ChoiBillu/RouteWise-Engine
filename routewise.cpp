@@ -1,7 +1,8 @@
 #include "routewise.h"
 using namespace std;
 
-RouteWise::RouteWise() {
+RouteWise::RouteWise() 
+{
     running = true;
     nextSequence = 1;
     storageReady = false;
@@ -9,14 +10,18 @@ RouteWise::RouteWise() {
     openStorage();
 }
 
-RouteWise::~RouteWise() {
+RouteWise::~RouteWise()
+{
     Snapshot* snapshot = nullptr;
-    while (undoStack.pop(snapshot)) {
+    while (undoStack.pop(snapshot)) 
+    {
         delete snapshot;
     }
 }
 
-string RouteWise::readText(const string& prompt) {
+// Read non-empty text input and remove extra spaces from both ends.
+string RouteWise::readText(const string& prompt) 
+{
     while (running) {
         cout << prompt;
         string value;
@@ -40,26 +45,34 @@ string RouteWise::readText(const string& prompt) {
     return "";
 }
 
-int RouteWise::readInt(const string& prompt, int minimum, int maximum) {
-    while (running) {
+// Validate integer input and make sure it falls within the given range
+int RouteWise::readInt(const string& prompt, int minimum, int maximum)
+{
+    while (running) 
+    {
         string input = readText(prompt);
-        if (!running) {
+        if (!running)
+        {
             return -1;
         }
         long long value = 0;
         bool valid = true;
-        for (string::size_type i = 0; i < input.size(); i++) {
-            if (input[i] < '0' || input[i] > '9') {
+        for (string::size_type i = 0; i < input.size(); i++) 
+        {
+            if (input[i] < '0' || input[i] > '9')
+            {
                 valid = false;
                 break;
             }
             value = value * 10 + input[i] - '0';
-            if (value > maximum) {
+            if (value > maximum)
+            {
                 valid = false;
                 break;
             }
         }
-        if (valid && value >= minimum) {
+        if (valid && value >= minimum) 
+        {
             return static_cast<int>(value);
         }
         cout << "Enter a whole number from " << minimum << " to " << maximum << "." << endl;
@@ -67,10 +80,14 @@ int RouteWise::readInt(const string& prompt, int minimum, int maximum) {
     return -1;
 }
 
-double RouteWise::readWeight() {
-    while (running) {
+// Read and validate a positive parcel weight, including decimal values
+double RouteWise::readWeight() 
+{
+    while (running) 
+    {
         string input = readText("Weight (kg): ");
-        if (!running) {
+        if (!running)
+        {
             return -1;
         }
         double value = 0;
@@ -78,31 +95,37 @@ double RouteWise::readWeight() {
         bool decimal = false;
         bool digit = false;
         bool valid = true;
-        for (string::size_type i = 0; i < input.size(); i++) {
+        for (string::size_type i = 0; i < input.size(); i++) 
+        {
             char current = input[i];
-            if (current == '.' && !decimal) {
+            if (current == '.' && !decimal) 
+            {
                 decimal = true;
             }
-            else if (current >= '0' && current <= '9') {
+            else if (current >= '0' && current <= '9')
+            {
                 digit = true;
-                if (decimal) {
+                if (decimal) 
+                {
                     value += (current - '0') * place;
                     place *= 0.1;
                 }
-                else {
+                else
                     value = value * 10 + current - '0';
-                }
-                if (value > 1000000) {
+                if (value > 1000000)
+                {
                     valid = false;
                     break;
                 }
             }
-            else {
+            else
+            {
                 valid = false;
                 break;
             }
         }
-        if (valid && digit && value > 0) {
+        if (valid && digit && value > 0) 
+        {
             return value;
         }
         cout << "Enter a positive weight up to 1000000 kg." << endl;
@@ -110,52 +133,77 @@ double RouteWise::readWeight() {
     return -1;
 }
 
-int RouteWise::selectLocation(const string& prompt) {
-    if (graph.size() == 0) {
+// Display available locations and return the selected location index
+int RouteWise::selectLocation(const string& prompt)
+{
+    if (graph.size() == 0)
+    {
         cout << "No locations available." << endl;
         return -1;
     }
     int choice = readInt(prompt, 1, graph.size());
-    if (!running) {
+    if (!running)
+    {
         return -1;
     }
     return choice - 1;
 }
 
-bool RouteWise::selectPair(int& source, int& destination) {
+// Get the source and destination locations for a delivery route
+bool RouteWise::selectPair(int& source, int& destination) 
+{
     graph.displayLocations();
     source = selectLocation("Source location ID: ");
-    if (source == -1) {
+    if (source == -1) 
+    {
         return false;
     }
     destination = selectLocation("Destination location ID: ");
     return destination != -1;
 }
 
-Parcel* RouteWise::selectParcel() {
+// Find a parcel using its tracking ID through the hash table
+Parcel* RouteWise::selectParcel()
+{
     int trackingId = readInt("Tracking ID: ", 1, 2147483647);
-    if (!running) {
+    if (!running)
+    {
         return nullptr;
     }
     Parcel* parcel = hashTable.search(trackingId);
-    if (parcel == nullptr) {
+    if (parcel == nullptr)
+    {
         cout << "Parcel not found." << endl;
     }
     return parcel;
 }
 
+// Validate parcel details before adding it to the records
 Parcel* RouteWise::createParcel(int trackingId, int customerId, int source, int destination, double weight, int priority) {
-    if (hashTable.search(trackingId) != nullptr || records.findCustomer(customerId) == nullptr || source < 0 || source >= graph.size() || destination < 0 || destination >= graph.size() || source == destination || weight <= 0 || priority < 1 || priority > 5) {
+    if (hashTable.search(trackingId) != nullptr || records.findCustomer(customerId) == nullptr || source < 0 || source >= graph.size() || destination < 0 || destination >= graph.size() || source == destination || weight <= 0 || priority < 1 || priority > 5)
+    {
         return nullptr;
     }
     Parcel* parcel = records.addParcel(trackingId, customerId, graph.getName(source), graph.getName(destination), weight, priority);
-    hashTable.insert(parcel);
+
+    if (parcel == nullptr)
+    {
+        return nullptr;
+    }
+    if (!hashTable.insert(parcel))
+    {
+        records.removeParcel(trackingId);
+        return nullptr;
+    }
     bst.insert(parcel);
     avl.insert(parcel);
     return parcel;
 }
 
-void RouteWise::saveSnapshot(Parcel* parcel) {
+// Save the current parcel and delivery system state before an operation
+// (Store the current queue and heap contents so they can be restored during undo)
+void RouteWise::saveSnapshot(Parcel* parcel)
+{
     Snapshot* snapshot = new Snapshot;
     snapshot->parcel = parcel;
     snapshot->previousStatus = parcel->status;
@@ -171,8 +219,11 @@ void RouteWise::saveSnapshot(Parcel* parcel) {
     undoStack.push(snapshot);
 }
 
-void RouteWise::enqueueParcel(Parcel* parcel, bool urgent, int priority, bool remember) {
-    if (remember) {
+// Add a delivery request to the normal queue or urgent priority heap
+void RouteWise::enqueueParcel(Parcel* parcel, bool urgent, int priority, bool remember)
+{
+    if (remember) 
+    {
         saveSnapshot(parcel);
     }
     DeliveryRequest request;
@@ -180,17 +231,20 @@ void RouteWise::enqueueParcel(Parcel* parcel, bool urgent, int priority, bool re
     request.priority = priority;
     request.arrivalSequence = nextSequence++;
     parcel->priority = priority;
-    if (urgent) {
+    if (urgent)
+    {
         urgentHeap.push(request);
         parcel->status = "Pending Urgent";
     }
-    else {
+    else 
+    {
         normalQueue.enqueue(request);
         parcel->status = "Pending Normal";
     }
 }
 
-void RouteWise::initialize() {
+void RouteWise::initialize() 
+{
     graph.addLocation("Warehouse");
     graph.addLocation("City Center");
     graph.addLocation("University");
@@ -215,7 +269,8 @@ void RouteWise::initialize() {
 
 }
 
-void RouteWise::showMenu() const {
+void RouteWise::showMenu() const 
+{
     cout << endl << "RouteWise Delivery System" << endl << endl;
     cout << "1.\tRegister Customer" << endl;
     cout << "2.\tRegister Parcel" << endl;
@@ -237,12 +292,15 @@ void RouteWise::showMenu() const {
     cout << "18.\tExit" << endl << endl;
 }
 
-void RouteWise::registerCustomer() {
+// Register a customer after checking that the customer ID is unique.
+void RouteWise::registerCustomer()
+{
     int customerId = readInt("Customer ID: ", 1, 2147483647);
     if (!running) {
         return;
     }
-    if (records.findCustomer(customerId) != nullptr) {
+    if (records.findCustomer(customerId) != nullptr)
+    {
         cout << "Customer ID already exists." << endl;
         return;
     }
@@ -257,20 +315,26 @@ void RouteWise::registerCustomer() {
     saveData();
 }
 
-void RouteWise::registerParcel() {
+// Register a parcel after validating its customer, route, weight and priority
+void RouteWise::registerParcel()
+{
     int trackingId = readInt("Tracking ID: ", 1, 2147483647);
-    if (!running) {
+    if (!running) 
+    {
         return;
     }
-    if (hashTable.search(trackingId) != nullptr) {
+    if (hashTable.search(trackingId) != nullptr) 
+    {
         cout << "Tracking ID already exists." << endl;
         return;
     }
     int customerId = readInt("Customer ID: ", 1, 2147483647);
-    if (!running) {
+    if (!running) 
+    {
         return;
     }
-    if (records.findCustomer(customerId) == nullptr) {
+    if (records.findCustomer(customerId) == nullptr) 
+    {
         cout << "Customer not found. Register the customer first." << endl;
         return;
     }
@@ -279,13 +343,15 @@ void RouteWise::registerParcel() {
     if (!selectPair(source, destination)) {
         return;
     }
-    if (source == destination) {
+    if (source == destination)
+    {
         cout << "Source and destination must be different." << endl;
         return;
     }
     double weight = readWeight();
     int priority = readInt("Priority (1-5): ", 1, 5);
-    if (!running) {
+    if (!running) 
+    {
         return;
     }
     if (createParcel(trackingId, customerId, source, destination, weight, priority) != nullptr) {
@@ -294,7 +360,8 @@ void RouteWise::registerParcel() {
     }
 }
 
-void RouteWise::searchParcel() {
+void RouteWise::searchParcel() 
+{
     Parcel* parcel = selectParcel();
     if (parcel == nullptr) {
         return;
@@ -303,17 +370,27 @@ void RouteWise::searchParcel() {
     displayParcelHeader();
     displayParcel(parcel);
     Customer* customer = records.findCustomer(parcel->customerId);
+
+    if (customer == nullptr)
+    {
+        cout << "Customer record not found." << endl;
+        return;
+    }
     cout << "Customer:\t" << customer->name << endl;
     cout << "Phone:\t\t" << customer->phoneNumber << endl;
     cout << "Address:\t" << customer->address << endl;
 }
 
-void RouteWise::addRequest(bool urgent) {
+// Schedule a registered parcel as either a normal or urgent delivery request
+void RouteWise::addRequest(bool urgent)
+{
     Parcel* parcel = selectParcel();
-    if (parcel == nullptr) {
+    if (parcel == nullptr)
+    {
         return;
     }
-    if (parcel->status != "Registered") {
+    if (parcel->status != "Registered") 
+    {
         cout << "Only registered parcels can be scheduled. Parcel is " << parcel->status << "." << endl;
         return;
     }
@@ -330,39 +407,56 @@ void RouteWise::addRequest(bool urgent) {
     saveData();
 }
 
-void RouteWise::processNext() {
+// Select the next delivery, giving urgent requests priority over normal requests
+void RouteWise::processNext() 
+{
     DeliveryRequest request;
     bool urgent = urgentHeap.peek(request);
-    if (!urgent && !normalQueue.peek(request)) {
+    if (!urgent && !normalQueue.peek(request))
+    {
         cout << "No pending deliveries." << endl;
+        return;
+    }
+    if (request.parcel == nullptr)
+    {
+        cout << "Invalid delivery request." << endl;
         return;
     }
     int source = graph.findLocation(request.parcel->source);
     int destination = graph.findLocation(request.parcel->destination);
+    if (source == -1 || destination == -1)
+    {
+        cout << "Source or destination location not found." << endl;
+        return;
+    }
     cout << "Next parcel: " << request.parcel->trackingId << endl;
-    if (!graph.shortestPath(source, destination)) {
+    if (!graph.shortestPath(source, destination))
+    {
         cout << "Dispatch blocked. Connect the locations first." << endl;
         return;
     }
     saveSnapshot(request.parcel);
-    if (urgent) {
+    if (urgent) 
+    {
         urgentHeap.pop(request);
     }
-    else {
+    else 
         normalQueue.dequeue(request);
-    }
+    
     request.parcel->status = "Dispatched";
     history.append(request.parcel->trackingId, request.parcel->status);
     cout << "Parcel " << request.parcel->trackingId << " dispatched successfully." << endl;
     saveData();
 }
 
-void RouteWise::markDelivered() {
+void RouteWise::markDelivered() 
+{
     Parcel* parcel = selectParcel();
     if (parcel == nullptr) {
         return;
     }
-    if (parcel->status != "Dispatched") {
+    if (parcel->status != "Dispatched") 
+    {
         cout << "Only dispatched parcels can be marked as delivered." << endl;
         return;
     }
@@ -373,9 +467,14 @@ void RouteWise::markDelivered() {
     saveData();
 }
 
-void RouteWise::undo() {
+// Undo the most recent operation using the snapshot stored on the stack
+// Restore the parcel's previous status and priority,restore the previous delivery request order
+// and history size, release the snapshot after restoring the saved information.
+void RouteWise::undo()
+{
     Snapshot* snapshot = nullptr;
-    if (!undoStack.pop(snapshot)) {
+    if (!undoStack.pop(snapshot))
+    {
         cout << "No operation to undo." << endl;
         return;
     }
@@ -390,7 +489,9 @@ void RouteWise::undo() {
     saveData();
 }
 
-void RouteWise::displayPending() const {
+// Display urgent deliveries in priority order and normal deliveries in FIFO order
+void RouteWise::displayPending() const 
+{
     cout << "Urgent Deliveries (dispatch order)" << endl;
     cout << "Tracking ID\tPriority\tArrival" << endl;
     if (urgentHeap.size() == 0) {
@@ -412,14 +513,16 @@ void RouteWise::displayPending() const {
     }
     DeliveryRequest* normalItems = new DeliveryRequest[normalQueue.size()];
     normalQueue.copyTo(normalItems);
-    for (int i = 0; i < normalQueue.size(); i++) {
+    for (int i = 0; i < normalQueue.size(); i++)
+    {
         request = normalItems[i];
         cout << request.parcel->trackingId << "\t\t" << request.priority << "\t\t" << request.arrivalSequence << endl;
     }
     delete[] normalItems;
 }
 
-void RouteWise::displayRecords() {
+void RouteWise::displayRecords()
+{
     cout << "1.\tBST in-order traversal" << endl;
     cout << "2.\tAVL in-order traversal" << endl;
     cout << "3.\tRegistration order" << endl;
@@ -435,15 +538,18 @@ void RouteWise::displayRecords() {
         avl.inOrder();
     }
     else {
-        for (int i = 0; i < records.getParcelCount(); i++) {
+        for (int i = 0; i < records.getParcelCount(); i++)
+        {
             displayParcel(records.getParcel(i));
         }
     }
 }
 
-void RouteWise::networkMenu() {
+void RouteWise::networkMenu()
+{
     graph.display();
-    while (running) {
+    while (running)
+    {
         cout << endl << "City Network Options" << endl;
         cout << "1.\tAdd Location" << endl;
         cout << "2.\tAdd or Update Road" << endl;
@@ -451,10 +557,12 @@ void RouteWise::networkMenu() {
         cout << "4.\tDisplay Visual Network" << endl;
         cout << "5.\tReturn to Main Menu" << endl;
         int choice = readInt("Choice: ", 1, 5);
-        if (!running || choice == 5) {
+        if (!running || choice == 5)
+        {
             return;
         }
-        if (choice == 1) {
+        if (choice == 1)
+        {
             string name = readText("Location name: ");
             if (!running) {
                 return;
@@ -495,7 +603,9 @@ void RouteWise::networkMenu() {
     }
 }
 
-void RouteWise::traverseNetwork(bool breadthFirst) {
+// Perform BFS or DFS depending on the selected traversal
+void RouteWise::traverseNetwork(bool breadthFirst)
+{
     int source = -1;
     int destination = -1;
     if (!selectPair(source, destination)) {
@@ -509,21 +619,27 @@ void RouteWise::traverseNetwork(bool breadthFirst) {
     }
 }
 
-void RouteWise::findRoute() {
+// Find the shortest route between the selected source and destination
+void RouteWise::findRoute() 
+{
     int source = -1;
     int destination = -1;
-    if (selectPair(source, destination)) {
+    if (selectPair(source, destination))
+    {
         graph.shortestPath(source, destination);
     }
 }
 
-void RouteWise::compareTrees() {
+// Compare BST and AVL using their heights, node counts and search comparisons
+void RouteWise::compareTrees() 
+{
     cout << "Metric\t\tBST\tAVL" << endl;
     cout << "Node Count\t" << bst.size() << "\t" << avl.size() << endl;
     cout << "Height\t\t" << bst.height() << "\t" << avl.height() << endl;
     cout << "Height counts nodes on the longest root-to-leaf path." << endl;
     int trackingId = readInt("Tracking ID to compare (0 to skip): ", 0, 2147483647);
-    if (!running || trackingId == 0) {
+    if (!running || trackingId == 0)
+    {
         return;
     }
     int bstComparisons = 0;
@@ -534,19 +650,25 @@ void RouteWise::compareTrees() {
     cout << "Found\t\t" << (bstResult != nullptr ? "Yes" : "No") << "\t" << (avlResult != nullptr ? "Yes" : "No") << endl;
 }
 
-void RouteWise::displayStatistics() const {
+// Calculate and display the current delivery system statistics
+void RouteWise::displayStatistics() const 
+{
     int registered = 0;
     int dispatched = 0;
     int delivered = 0;
-    for (int i = 0; i < records.getParcelCount(); i++) {
+    for (int i = 0; i < records.getParcelCount(); i++)
+    {
         Parcel* parcel = records.getParcel(i);
-        if (parcel->status == "Registered") {
+        if (parcel->status == "Registered") 
+        {
             registered++;
         }
-        else if (parcel->status == "Dispatched") {
+        else if (parcel->status == "Dispatched")
+        {
             dispatched++;
         }
-        else if (parcel->status == "Delivered") {
+        else if (parcel->status == "Delivered")
+        {
             delivered++;
         }
     }
