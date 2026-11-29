@@ -36,7 +36,12 @@ Bst::Node* Bst::insertNode(Node* node, Parcel* parcel) {
     return node;
 }
 
-void Bst::insert(Parcel* parcel) {
+void Bst::insert(Parcel* parcel)
+{
+    if (parcel == nullptr)
+    {
+        return;
+    }
     root = insertNode(root, parcel);
 }
 
@@ -67,6 +72,7 @@ int Bst::nodeHeight(Node* node) const {
     return 1 + (left > right ? left : right);
 }
 
+// Displays the parcels in ascending order of their tracking IDs
 void Bst::traverse(Node* node) const {
     if (node != nullptr) {
         traverse(node->left);
@@ -175,7 +181,12 @@ Avl::Node* Avl::insertNode(Node* node, Parcel* parcel) {
     return node;
 }
 
-void Avl::insert(Parcel* parcel) {
+void Avl::insert(Parcel* parcel) 
+{
+    if (parcel == nullptr)
+    {
+        return;
+    }
     root = insertNode(root, parcel);
 }
 
@@ -197,6 +208,7 @@ Parcel* Avl::search(int trackingId, int& comparisons) const {
     return nullptr;
 }
 
+// Displays the parcels in ascending order of their tracking IDs
 void Avl::traverse(Node* node) const {
     if (node != nullptr) {
         traverse(node->left);
