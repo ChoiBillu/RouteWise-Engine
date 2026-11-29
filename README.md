@@ -1,56 +1,17 @@
-# RouteWise
+# RouteWise: Smart Delivery and Route Optimization System
 
-RouteWise is a console-based delivery management and route optimization system written in C++ for our CL2001 Data Structures Lab project.
+Console-based C++ application for CL2001 Data Structures Lab. RouteWise manages courier customers, parcels, pending requests, delivery history, tracking lookups and city route planning in one integrated application.
 
-The idea is to manage customers, track parcels, process deliveries and find the shortest route between locations in a city. We used different data structures and graph algorithms to handle each part of the system.
+## Build and run
 
-## Features
+Extract the project and open a terminal inside the `RouteWise` folder. A C++11 or newer compiler is required.
 
-- Register customers and parcels using the menu.
-- Track parcels using their tracking IDs.
-- Process normal deliveries in FIFO order and urgent deliveries based on priority.
-- View delivery history and undo recent delivery operations.
-- Add locations and roads to the city network.
-- Display the road network as an adjacency list, matrix or ASCII map.
-- Find shortest routes and the minimum spanning tree of the network.
-- Compare the performance of BST and AVL trees.
-- Save and reload data using a TXT file.
+```sh
+g++ *.cpp -o routewise
+./routewise
+```
 
-## Data structures used
-
-| Data structure | Where we use it |
-| --- | --- |
-| Dynamic arrays | Storing customers and parcels |
-| Hash table | Searching parcels by tracking ID using linear probing |
-| Queue | Normal delivery requests (FIFO) |
-| Max heap | Urgent delivery requests |
-| Stack | Undoing delivery operations (LIFO) |
-| Linked list | Delivery history |
-| BST | Searching and displaying parcels in sorted order |
-| AVL tree | Balanced parcel searching and comparison with BST |
-| Weighted graph | Representing locations and roads |
-
-The graph uses both an adjacency list and an adjacency matrix. BFS and DFS are used for traversal, Dijkstra's algorithm finds the shortest route, and Prim's algorithm finds the minimum spanning tree.
-
-All data structures are implemented from scratch without STL containers or algorithms. The only standard headers used are `<iostream>`, `<string>` and `<fstream>`.
-
-## Project files
-
-| File | Purpose |
-| --- | --- |
-| `main.cpp` | Starts the program |
-| `records.h`, `records.cpp` | Customer records, parcel records and hashing |
-| `linear.h`, `linear.cpp` | Queue, stack, heap and linked list |
-| `trees.h`, `trees.cpp` | BST and AVL tree |
-| `graph.h`, `graph.cpp` | Road network, graph algorithms and ASCII visualization |
-| `routewise.h`, `routewise.cpp` | Menus and delivery management |
-| `storage.cpp` | Reading and writing saved data |
-
-## How to run
-
-A C++11 or newer compiler is required. Open a terminal in the folder containing the source files.
-
-**Windows (MinGW):**
+On Windows with MinGW g++:
 
 ```powershell
 g++ *.cpp -o routewise.exe
@@ -97,27 +58,38 @@ The file contains plain-text data, so avoid uploading real customer records to G
 
 ## Time complexity
 
+Let P = parcel count, C = customer count, N = normal pending requests, U = urgent pending requests, V = locations, E = undirected roads, H = history entries, and h = BST height. These bounds treat tracking IDs and bounded-size strings as constant-size values.
+
 | Operation | Time complexity |
 | --- | --- |
-| Dynamic array insertion | O(1) amortized |
-| Customer search | O(C) |
-| Hash table search | O(1) average, O(P) worst case |
-| Queue insertion and removal | O(1) |
-| Stack push and pop | O(1) |
-| Heap insertion and removal | O(log U) amortized insertion; O(log U) removal |
-| Linked list append | O(1) |
-| BST insertion and search | O(h), O(P) worst case |
-| AVL insertion and search | O(log P) |
-| In-order tree traversal | O(P) |
-| Undo operation | O(N + U + 1) |
-| BFS and DFS | O(V + E) |
-| Dijkstra's algorithm | O(V²) |
-| Prim's algorithm | O(V²) |
+| Customer lookup | O(C) |
+| Dynamic array append | O(1) amortized, O(P) or O(C) on resize |
+| Hash lookup / insertion | O(1) average/amortized under ordinary key distribution, O(P) worst case; a rehash can be O(P²) for pathological collisions |
+| BST insert / search | O(h), worst O(P) |
+| AVL insert / search | O(log P) |
+| Tree in-order traversal | O(P) |
+| BST height calculation / AVL height retrieval | O(P) / O(1) |
+| Queue enqueue / dequeue | O(1) |
+| Heap peek / push / pop | O(1) / O(log U) amortized / O(log U); push may resize in O(U) |
+| History append / remove last | O(1) |
+| Save snapshot / undo | O(N + U + 1), including restoring both queues and one possible history entry |
+| Integrated request scheduling | O(N + U + 1) average including snapshot, plus hash lookup and heap work for urgent requests |
+| Dispatch | O(V² + E + N + U + 1) including Dijkstra and snapshot |
+| Display pending | O(N + U log(U + 1) + 1) |
+| BFS / DFS | O(V + E) |
+| Dijkstra (array minimum selection) | O(V² + E), simplified O(V²) for a simple graph |
+| Prim (matrix implementation) | O(V²) |
+| Add location | O(V) for duplicate-name check, O(V²) when matrix grows |
+| Add or update road | O(degree(source) + degree(destination) + 1) |
+| Display network | O(V² + E) |
+| Statistics and history display | O(P + H) |
 
-Here, C is the number of customers, P is the number of parcels, h is the BST height, N and U are normal and urgent pending requests, and V and E are graph vertices and edges.
+Graph storage is O(V² + E), with O(V) auxiliary space per traversal, shortest path or MST. Parcel indexes use O(P) space. Pending structures use O(N + U) space and history uses O(H). Undo snapshots intentionally favor straightforward exact restoration over space efficiency: each snapshot takes O(N + U + 1) space at creation, and retained snapshots accumulate until undone. Snapshots are also persisted across application runs.
 
-These are the costs of the in-memory operations. Automatically saving data to the TXT file adds extra time to operations that modify the system.
+The operation costs above refer to the in-memory algorithms, excluding autosave. Let S be the total count of pending request entries across all retained snapshots and K the number of snapshots. A complete save takes O(V² + PV + C + P + N + U + H + K + S), excluding the cost of writing variable-length strings and filesystem I/O. It uses O(N + U + K) temporary pointer/entry storage. Disk space is O(V + E + C + P + N + U + H + K + S) for bounded-size fields. Loading rebuilds the indexes and checks request integrity; duplicate checking within each saved request list uses a nested loop, so validation can be quadratic in the length of a request list. These costs are in addition to the core data structures' own insertion and resizing costs.
 
-## Demo and testing
+## Verification
 
-The `tests` folder contains sample inputs, captured outputs and test results for the main delivery workflow and file persistence. The demo registers sample records, processes deliveries, restarts the program and checks that saved data can still be accessed.
+The updated source was built using g++ with C++11, strict warnings, and separately AddressSanitizer and UndefinedBehaviorSanitizer. The persistence test scenarios and results are recorded in `tests/test-results.txt`. The two demo inputs and captured outputs are included for manual reproduction. Sanitizer testing is not a proof of correctness for all possible workloads.
+
+To prepare the final course submission, run the demo, capture screenshots of the actual console for the report/repository, and publish the project in your own GitHub repository as required by the assignment. This package does not publish anything to GitHub.
